@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "dev": "node --watch --env-file=.env server.js",
-    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.ts",
+    "start": "node --env-file=.env server.ts",
     "typecheck": "tsc",
     "types": "npx supabase gen types typescript --project-id pyckbalogvwsfgfodlyz --schema public > data/database.types.ts"
   },
