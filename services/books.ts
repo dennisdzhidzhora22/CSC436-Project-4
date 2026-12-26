@@ -6,9 +6,11 @@ export type { Book, NewBook, BookChanges }
 
 // }
 
-// export async function listBooks(filters: BookFilters = {}): Promise<Book[]> {
-
-// }
+export async function listBooks(): Promise<Book[]> {
+    const { data, error } = await supabase.from("books").select("*").order("id")
+    if (error) throw error
+    return data
+}
 
 export async function getBook(id: number): Promise<Book | null> {
     const { data, error } = await supabase.from("books").select("*").eq("id", id).maybeSingle()
