@@ -2,15 +2,21 @@
   "name": "csc436-project-4",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "dev": "node --watch server.js",
-    "start": "node server.js"
+    "dev": "node --watch --env-file=.env server.js",
+    "start": "node --env-file=.env server.js",
+    "typecheck": "tsc",
+    "types": "npx supabase gen types typescript --project-id [] --schema public > data/database.types.ts"
   },
   "keywords": [],
   "type": "module",
   "dependencies": {
-    "express": "^5.3.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
   }
 }
