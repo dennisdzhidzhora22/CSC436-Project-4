@@ -7,7 +7,7 @@ const app = express()
 app.use(express.json())
 
 app.get("/", (req, res) => {
-    res.json({ name: "Books API", endpoints: ["/api/books:id"] })
+    res.json({ name: "Books API", endpoints: ["/api/books", "/api/books/:id"] })
 })
 
 app.use("/api/books", booksRouter)
