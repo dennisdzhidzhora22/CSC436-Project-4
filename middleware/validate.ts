@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express"
-import { notFoundMessage } from "../routes/books.ts"
+import { notFoundMessage } from "../utils/messages.ts"
 
 export function checkId(req: Request, res: Response, next: NextFunction) {
     const id = Number(req.params.id)

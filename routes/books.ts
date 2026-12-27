@@ -2,8 +2,7 @@ import { Router } from "express"
 import * as books from "../services/books.ts"
 import type { NewBook, BookChanges } from "../services/books.ts"
 import { checkId } from "../middleware/validate.ts"
-
-export const notFoundMessage = (id: unknown) => ({ error: `No book with id ${String(id)}`})
+import { notFoundMessage } from "../utils/messages.ts"
 
 const router = Router()
 
