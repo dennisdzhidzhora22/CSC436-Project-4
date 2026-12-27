@@ -18,9 +18,11 @@ export async function getBook(id: number): Promise<Book | null> {
     return data
 }
 
-// export async function createBook(book: NewBook): Promise<Book> {
-
-// }
+export async function createBook(book: NewBook): Promise<Book> {
+    const { data, error } = await supabase.from("books").insert(book).select().single()
+    if (error) throw error
+    return data
+}
 
 // export async function updateBook(id: number, changes: BookChanges): Promise<Book | null> {
 
