@@ -1,6 +1,7 @@
 import express from "express"
 import { config } from "./config/env.ts"
 import { logger } from "./middleware/logger.ts"
+import { notFoundHandler, errorHandler } from "./middleware/errors.ts"
 import booksRouter from "./routes/books.ts"
 
 const app = express()
@@ -13,5 +14,8 @@ app.get("/", (req, res) => {
 })
 
 app.use("/api/books", booksRouter)
+
+app.use(notFoundHandler)
+app.use(errorHandler)
 
 export default app
