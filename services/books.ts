@@ -24,9 +24,11 @@ export async function createBook(book: NewBook): Promise<Book> {
     return data
 }
 
-// export async function updateBook(id: number, changes: BookChanges): Promise<Book | null> {
-
-// }
+export async function updateBook(id: number, changes: BookChanges): Promise<Book | null> {
+    const { data, error } = await supabase.from("books").update(changes).eq("id", id).select().maybeSingle()
+    if (error) throw error
+    return data
+}
 
 // export async function deleteBook(id: number): Promise<boolean> {
 

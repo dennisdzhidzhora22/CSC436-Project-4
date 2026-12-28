@@ -14,10 +14,28 @@ export function validateBook(req: Request, res: Response, next: NextFunction) {
 
     if (typeof name !== "string" || !name.trim()) problems.push("Book name is required and must be text")
     if (typeof author !== "string" || !author.trim()) problems.push("Author is required and must be text")
-    if (typeof pages !== "number" || !Number.isInteger(pages) || pages <= 0) problems.push("Pages must be a positive integer")
+    if (typeof pages !== "number" || !Number.isInteger(pages) || pages <= 0) problems.push("Number of pages is required and must be a positive integer")
     if (typeof genre !== undefined && (!Array.isArray(genre) || !genre.every((g) => typeof g === "string"))) problems.push("Genres must be an array of text")
 
     if (problems.length > 0)
         return res.status(400).json({ error: "Invalid book", problems})
+    next()
+}
+
+export function validateBookPatch(req: Request, res: Response, next: NextFunction) {
+    const body = req.body ?? {}
+    const allowed = ["name", "author", "pages", "on_loan", "genre"]
+    const problems: string[] = []
+
+    const given = Object.keys(body).filter((k) => allowed.includes(k))
+    if (given.length === 0) problems.push(`Send at least one of: ${allowed.join(", ")} to change`)
+    if ("name" in body && (typeof body.name !== "string" || !body.name.trim())) problems.push("Book name must be text")
+    if ("author" in body && (typeof body.author !== "string" || !body.author.trim())) problems.push("Author must be text")
+    if ("pages" in body && (typeof body.pages !== "number" || !Number.isInteger(body.pages) || body.pages <= 0)) problems.push("Number of pages must be a positive integer")
+    if ("on_loan" in body && (typeof body.on_loan !== "boolean")) problems.push("on_loan must be a boolean")
+    if ("genre" in body && (!Array.isArray(body.genre) || !body.genre.every((g: unknown) => typeof g === "string"))) problems.push("Genres must be an array of text")
+
+    if (problems.length > 0)
+        return res.status(400).json({ error: "Invalid update", problems })
     next()
 }
