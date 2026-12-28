@@ -15,7 +15,7 @@ export function validateBook(req: Request, res: Response, next: NextFunction) {
     if (typeof name !== "string" || !name.trim()) problems.push("Book name is required and must be text")
     if (typeof author !== "string" || !author.trim()) problems.push("Author is required and must be text")
     if (typeof pages !== "number" || !Number.isInteger(pages) || pages <= 0) problems.push("Number of pages is required and must be a positive integer")
-    if (typeof genre !== undefined && (!Array.isArray(genre) || !genre.every((g) => typeof g === "string"))) problems.push("Genres must be an array of text")
+    if (genre !== undefined && (!Array.isArray(genre) || !genre.every((g) => typeof g === "string"))) problems.push("Genres must be an array of text")
 
     if (problems.length > 0)
         return res.status(400).json({ error: "Invalid book", problems})
