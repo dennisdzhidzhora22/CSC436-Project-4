@@ -43,4 +43,11 @@ router.patch("/:id", checkId, validateBookPatch, async (req, res) => {
     res.json(updated)
 })
 
+// DELETE /api/books/:id
+router.delete("/:id", checkId, async (req, res) => {
+    const deleted = await books.deleteBook(Number(req.params.id))
+    if (!deleted) return res.status(404).json(notFoundMessage(req.params.id))
+    res.status(204).end()
+})
+
 export default router

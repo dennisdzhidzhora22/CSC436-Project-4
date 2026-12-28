@@ -30,6 +30,8 @@ export async function updateBook(id: number, changes: BookChanges): Promise<Book
     return data
 }
 
-// export async function deleteBook(id: number): Promise<boolean> {
-
-// }
+export async function deleteBook(id: number): Promise<boolean> {
+    const { data, error } = await supabase.from("books").delete().eq("id", id).select()
+    if (error) throw error
+    return data.length > 0
+}
