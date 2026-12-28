@@ -41,10 +41,14 @@ export function validateBookPatch(req: Request, res: Response, next: NextFunctio
 }
 
 export function validateBookFilters(req: Request, res: Response, next: NextFunction) {
-    const { name, author, pages, on_loan, genre } = req.query
+    const { name, author, maxPages, on_loan, genre } = req.query
     const problems: string[] = []
 
+    if (name !== undefined && typeof name !== "string") problems.push("Book name must be text")
+    if (author !== undefined && typeof author !== "string") problems.push("Author name must be text")
+    if (maxPages !== undefined && (typeof maxPages !== "string" || !Number.isInteger(Number(maxPages)) || Number(maxPages) <= 0)) problems.push("Max number of pages must be a positive integer")
     if (on_loan !== undefined && on_loan !== "true" && on_loan !== "false") problems.push("on_loan must be true or false")
+    if (genre !== undefined && typeof genre !== "string" && (!Array.isArray(genre) || !genre.every((g: unknown) => typeof g === "string"))) problems.push("Genres must be text or an array of text")
         
     if (problems.length > 0)    
         return res.status(400).json({ error: "Invalid filter", problems })

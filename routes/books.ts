@@ -6,12 +6,17 @@ import { notFoundMessage } from "../utils/messages.ts"
 
 const router = Router()
 
-// GET /api/books with optional filter by on_loan
+// GET /api/books with optional filter: name, author, maxPages, on_loan, genre
 router.get("/", validateBookFilters, async (req, res) => {
-    const { on_loan } = req.query
+    const { name, author, maxPages, on_loan, genre } = req.query
     const filters: BookFilters = {}
 
+    // Build filter
+    if (typeof name === "string") filters.name = name.trim()
+    if (typeof author === "string") filters.author = author.trim()
+    if (maxPages !== undefined) filters.maxPages = Number(maxPages)
     if (on_loan !== undefined) filters.on_loan = on_loan === "true"
+    if (genre !== undefined) filters.genre = [genre].flat() as string[]
 
     const list = await books.listBooks(filters)
     res.json(list)
