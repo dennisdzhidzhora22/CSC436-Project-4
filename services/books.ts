@@ -2,12 +2,17 @@ import { supabase, type Book, type NewBook, type BookChanges } from '../data/sup
 
 export type { Book, NewBook, BookChanges }
 
-// export type BookFilters = {
+export type BookFilters = {
+    on_loan?: boolean
+}
 
-// }
+export async function listBooks(filters: BookFilters = {}): Promise<Book[]> {
+    const { on_loan } = filters
 
-export async function listBooks(): Promise<Book[]> {
-    const { data, error } = await supabase.from("books").select("*").order("id")
+    let query = supabase.from("books").select("*").order("id")
+    if (on_loan !== undefined) query = query.eq("on_loan", on_loan)
+
+    const { data, error } = await query
     if (error) throw error
     return data
 }

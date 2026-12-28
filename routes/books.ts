@@ -1,15 +1,20 @@
 import { Router } from "express"
 import * as books from "../services/books.ts"
-import type { NewBook, BookChanges } from "../services/books.ts"
-import { checkId, validateBook, validateBookPatch } from "../middleware/validate.ts"
+import type { NewBook, BookChanges, BookFilters } from "../services/books.ts"
+import { checkId, validateBook, validateBookPatch, validateBookFilters } from "../middleware/validate.ts"
 import { notFoundMessage } from "../utils/messages.ts"
 
 const router = Router()
 
-// GET /api/books
-router.get("/", async (req, res) => {
-    const data = await books.listBooks()
-    res.json(data)
+// GET /api/books with optional filter by on_loan
+router.get("/", validateBookFilters, async (req, res) => {
+    const { on_loan } = req.query
+    const filters: BookFilters = {}
+
+    if (on_loan !== undefined) filters.on_loan = on_loan === "true"
+
+    const list = await books.listBooks(filters)
+    res.json(list)
 })
 
 // GET /api/books/:id

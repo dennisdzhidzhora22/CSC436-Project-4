@@ -39,3 +39,14 @@ export function validateBookPatch(req: Request, res: Response, next: NextFunctio
         return res.status(400).json({ error: "Invalid update", problems })
     next()
 }
+
+export function validateBookFilters(req: Request, res: Response, next: NextFunction) {
+    const { name, author, pages, on_loan, genre } = req.query
+    const problems: string[] = []
+
+    if (on_loan !== undefined && on_loan !== "true" && on_loan !== "false") problems.push("on_loan must be true or false")
+        
+    if (problems.length > 0)    
+        return res.status(400).json({ error: "Invalid filter", problems })
+    next()
+}
