@@ -1,7 +1,7 @@
 import { Router } from "express"
 import * as books from "../services/books.ts"
 import type { NewBook, BookChanges } from "../services/books.ts"
-import { checkId } from "../middleware/validate.ts"
+import { checkId, validateBook } from "../middleware/validate.ts"
 import { notFoundMessage } from "../utils/messages.ts"
 
 const router = Router()
@@ -20,7 +20,7 @@ router.get("/:id", checkId, async (req, res) => {
 })
 
 // POST /api/books
-router.post("/", async (req, res) => {
+router.post("/", validateBook, async (req, res) => {
     const { name, author, pages, genre = [] } = req.body
     const newBook: NewBook = { name: name.trim(), author: author.trim(), pages, genre }
     const saved = await books.createBook(newBook)
